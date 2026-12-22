@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 歲末山湖慢旅行｜兩日遊行程表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #EFE9DC;
+      --paper: #FAF7F0;
+      --paper-tint: #F3EDE0;
+      --paper-border: #E2DAC8;
+      --ink: #223029;
+      --ink-soft: #52615A;
+      --ink-muted: #7C8B83;
+      --moss: #2D5244;
+      --moss-bg: #EBF1ED;
+      --lake: #276A70;
+      --lake-bg: #E8F2F3;
+      --amber: #AE6B37;
+      --amber-bg: #F6EEE3;
+      --rose: #A45953;
+      --rose-bg: #F5EAE8;
+      --font-serif: "Noto Serif CJK TC", "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --font-sans: "Noto Sans CJK TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: var(--font-serif);
+    }
+
+    .board-sheet {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(155, 140, 114, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 253, 248, 0.72) 0%, rgba(246, 240, 228, 0.42) 100%);
+      background-size: 20px 20px, 100% 100%;
+      border: 1px solid var(--paper-border);
+      box-shadow:
+        0 20px 48px -20px rgba(27, 42, 35, 0.18),
+        0 4px 12px -4px rgba(27, 42, 35, 0.08);
+    }
+
+    .wc-plate {
+      position: relative;
+      background-color: var(--paper);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .wc-plate img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: multiply;
+    }
+
+    .wc-plate::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 14px 4px var(--paper);
+      border-radius: 10px;
+    }
+
+    /* Banner image with gentle horizontal fade into paper */
+    .banner-wc {
+      position: relative;
+      background-color: var(--paper);
+      overflow: hidden;
+    }
+
+    .banner-wc img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 54%;
+      mix-blend-mode: multiply;
+    }
+
+    .banner-wc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 247, 240, 0.12) 0%,
+        rgba(250, 247, 240, 0) 35%,
+        rgba(250, 247, 240, 0.92) 94%,
+        var(--paper) 100%
+      );
+    }
+
+    /* Crisp Itinerary Table */
+    .itin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .itin-table th {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1.5px solid #DDD4C1;
+    }
+
+    .itin-table td {
+      padding: 9px 10px;
+      vertical-align: top;
+      border-bottom: 1px solid #EAE2D2;
+    }
+
+    .itin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .itin-table tr.is-transit td {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      background-color: rgba(243, 237, 224, 0.45);
+    }
+
+    .itin-table tr.is-highlight td {
+      background-color: rgba(246, 238, 227, 0.72);
+    }
+
+    .itin-table tr.is-farewell td {
+      background-color: rgba(245, 234, 232, 0.65);
+    }
+
+    .time-cell {
+      width: 98px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      line-height: 1.4;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-weight: 600;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .view-btn {
+      color: var(--ink-soft);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .view-btn.active {
+      background-color: var(--moss);
+      color: #FAF7F0;
+    }
+
+    /* Card export modes via ?mode=board | day1 | day2 */
+    body.export-mode {
+      background: #ECE6D8 !important;
+    }
+    body.export-mode .no-export {
+      display: none !important;
+    }
+    body.export-mode .outer-wrap {
+      padding: 20px !important;
+    }
+    body.mode-day1 #col-day2,
+    body.mode-day1 #notes-in-day2 {
+      display: none !important;
+    }
+    body.mode-day2 #col-day1 {
+      display: none !important;
+    }
+    body.mode-day1 .two-col-grid,
+    body.mode-day2 .two-col-grid {
+      grid-template-columns: 1fr !important;
+    }
+    body.mode-day1 .board-sheet,
+    body.mode-day2 .board-sheet {
+      max-width: 660px !important;
+    }
+
+    .board-sheet {
+      container-type: inline-size;
+    }
+
+    #col-day1, #col-day2 {
+      container-type: inline-size;
+    }
+
+    .main-title {
+      font-size: clamp(18px, 6.1cqi, 34px);
+      white-space: nowrap;
+    }
+
+    .day-title {
+      font-size: clamp(16px, 4.8cqi, 24px);
+      white-space: nowrap;
+    }
+
+    .footer-motto {
+      font-size: clamp(12px, 3.4cqi, 16px);
+      white-space: nowrap;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: #FAF7F0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-export {
+        display: none !important;
+      }
+      .outer-wrap {
+        padding: 0 !important;
+      }
+      .board-sheet {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] min-h-screen antialiased">
+  <div class="outer-wrap py-4 px-2.5 sm:py-6 sm:px-5">
+    <main class="board-sheet max-w-[1220px] mx-auto rounded-2xl sm:rounded-3xl overflow-hidden">
+
+      <!-- ==================== HEADER BANNER ==================== -->
+      <header class="relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-8 pt-4 pb-2.5 text-[11px] tracking-[0.18em] uppercase text-[#5E6E66] border-b border-[#E7DFCE]">
+          <span class="font-semibold">2026 NANTOU 2-DAY ITINERARY · 兩日遊行程表</span>
+          <span class="tracking-[0.12em]">12/30 (三) — 12/31 (四) · 南投草屯・埔里・魚池・日月潭</span>
+        </div>
+
+        <!-- Panoramic Watercolor Top Strip -->
+        <div class="banner-wc h-[150px] sm:h-[205px] px-2 sm:px-4 pt-1.5">
+          <img src="images/cover_nantou_lake.jpg" alt="2026 歲末山湖慢旅行 主視覺水彩" />
+        </div>
+
+        <!-- Title & At-a-glance Summary Bar -->
+        <div class="relative z-10 -mt-10 sm:-mt-14 px-5 sm:px-8 pb-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#E5DEC9]">
+          <div class="min-w-0">
+            <p class="text-xs tracking-[0.22em] text-[#2D5244] font-semibold mb-1 whitespace-nowrap">🌿 年度相聚・南投山湖慢旅</p>
+            <h1 class="font-editorial main-title font-bold tracking-[0.08em] text-[#1F2D27] leading-tight">
+              2026 歲末山湖慢旅行
+            </h1>
+          </div>
+
+          <!-- Compact 3-pill trip summary -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+            <div class="px-3 py-1.5 rounded-xl bg-[#F3EDE0] border border-[#E4DCCB] whitespace-nowrap">
+              <span class="text-[#7C8B83] mr-1.5">日期</span>
+              <strong class="text-[#223029]">12/30 (三) – 12/31 (四)</strong>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#F3EDE0] border border-[#E4DCCB] whitespace-nowrap">
+              <span class="text-[#7C8B83] mr-1.5">住宿</span>
+              <strong class="text-[#223029]">瑞居渡假飯店（澀水）</strong>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-[#F3EDE0] border border-[#E4DCCB] whitespace-nowrap">
+              <span class="text-[#7C8B83] mr-1.5">動線</span>
+              <strong class="text-[#223029]">草屯 ➔ 埔里 ➔ 魚池 ➔ 日月潭</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== INTERACTIVE TOOLBAR ==================== -->
+      <div class="no-export bg-[#F5F0E4]/90 border-b border-[#E5DEC9] px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button type="button" data-mode="board" class="view-btn active px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer">
+            兩日並排總表
+          </button>
+          <button type="button" data-mode="day1" class="view-btn px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:bg-[#E9E1CF]">
+            只看 DAY 1（12/30）
+          </button>
+          <button type="button" data-mode="day2" class="view-btn px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:bg-[#E9E1CF]">
+            只看 DAY 2（12/31）
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 ml-auto"><a href="magazine.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[#EFE9DB] text-[#2D5244] hover:bg-[#E3DAC6] transition-colors">📖 雜誌長版手冊</a><a href="images/2026_2day_itinerary_board.png" download class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium bg-[#EFE9DB] text-[#2D5244] hover:bg-[#E3DAC6] transition-colors">🖼️ 下載行程總表圖</a>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#223029] text-[#FAF7F0] hover:bg-[#2D5244] transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          列印 A4 橫式行程表 / 存 PDF
+        </button></div>
+      </div>
+
+      <!-- ==================== TWO-COLUMN 2-DAY ITINERARY GRID ==================== -->
+      <div class="two-col-grid grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#E4DCCB]">
+
+        <!-- ==================== LEFT COLUMN: DAY 1 ==================== -->
+        <section id="col-day1" class="p-5 sm:p-7 flex flex-col">
+          <!-- Day 1 Header -->
+          <div class="flex items-center justify-between gap-2 pb-3.5 border-b-2 border-[#2D5244]/25">
+            <div class="flex items-baseline gap-2.5 min-w-0">
+              <span class="font-editorial text-3xl sm:text-4xl font-bold text-[#2D5244]/30 leading-none shrink-0">01</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold tracking-[0.16em] text-[#2D5244] whitespace-nowrap">DAY 1 ｜ 12/30（三）</div>
+                <h2 class="font-editorial day-title font-bold text-[#1F2D27] tracking-[0.04em] mt-0.5">
+                  🌼 湖畔相聚・手作慢旅
+                </h2>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#EBF1ED] text-[#2D5244] font-semibold whitespace-nowrap shrink-0">草屯・埔里・魚池</span>
+          </div>
+
+          <!-- Day 1 Dual Watercolor Mini-Spread -->
+          <div class="grid grid-cols-2 gap-3 my-4">
+            <figure class="m-0">
+              <div class="wc-plate aspect-[16/10]">
+                <img src="images/day1_caotun_puli.jpg" alt="鳥嘴潭、胡國雄古早麵與廣興紙寮水彩" />
+              </div>
+              <figcaption class="text-[11px] text-[#6B7A72] mt-1.5 text-center">鳥嘴潭賞湖・古早麵・廣興紙寮手作</figcaption>
+            </figure>
+            <figure class="m-0">
+              <div class="wc-plate aspect-[16/10]">
+                <img src="images/day1_shisui_evening.jpg" alt="澀水社區、瑞居渡假飯店與真滿意庄腳菜水彩" />
+              </div>
+              <figcaption class="text-[11px] text-[#6B7A72] mt-1.5 text-center">澀水山林午後・庄腳菜晚餐・KTV</figcaption>
+            </figure>
+          </div>
+
+          <!-- Day 1 Schedule Table -->
+          <div class="flex-1 bg-white/55 rounded-xl border border-[#E7DFCE] overflow-hidden">
+            <table class="itin-table" aria-label="第一天 12/30 行程表">
+              <thead>
+                <tr>
+                  <th style="width: 102px;">時間</th>
+                  <th>行程項目・地點與亮點</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-transit">
+                  <td class="time-cell text-[#2D5244]">早晨</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[13.5px] text-[#223029]">各自出發</strong>
+                      <span class="tag-pill bg-[#EFE9DB] text-[#5B6A62]">啟程</span>
+                    </div>
+                    <div class="text-xs text-[#5A6962] mt-0.5">請各自訂定時間出發，前往草屯會合。</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#2D5244]">10:30–11:45</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">第一站：鳥嘴潭人工湖</strong>
+                      <span class="tag-pill bg-[#EBF1ED] text-[#2D5244]">賞景拍照</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">漫步賞湖、遠眺九九峰，一起拍照留念。</div>
+                    <div class="text-[11.5px] text-[#2D5244] mt-1 font-medium">
+                      📍 草屯鎮玉屏巷1之6號
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%8A%95%E7%B8%A3%E8%8D%89%E5%B1%AF%E9%8E%AE%E7%8E%89%E5%B1%8F%E5%B7%B71%E4%B9%8B6%E8%99%9F+%E9%B3%A5%E5%98%B4%E6%BD%AD%E4%BA%BA%E5%B7%A5%E6%B9%96" target="_blank" rel="noopener" class="no-export ml-1.5 underline">導航↗</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="is-transit">
+                  <td class="time-cell text-[#7C8B83] font-semibold">11:45–12:20</td>
+                  <td>
+                    <div class="text-xs text-[#52615A]"><strong class="text-[#3C4B44]">前往埔里</strong> — 沿國道 6 號前往埔里</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#AE6B37]">12:20–13:30</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">午餐：胡國雄古早麵</strong>
+                      <span class="tag-pill bg-[#F6EEE3] text-[#9A5A28]">在地美食</span>
+                    </div>
+                    <div class="text-[11.5px] text-[#2D5244] mt-1 font-medium">
+                      📍 埔里鎮仁愛路319號（埔里國小對面）
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%8A%95%E7%B8%A3%E5%9F%94%E9%87%8C%E9%8E%AE%E4%BB%81%E6%84%9B%E8%B7%AF319%E8%99%9F+%E8%83%A1%E5%9C%8B%E9%9B%84%E5%8F%A4%E6%97%A9%E9%BA%B5" target="_blank" rel="noopener" class="no-export ml-1.5 underline">導航↗</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="is-transit">
+                  <td class="time-cell text-[#7C8B83] font-semibold">13:30–14:00</td>
+                  <td>
+                    <div class="text-xs text-[#52615A]"><strong class="text-[#3C4B44]">前往廣興紙寮</strong> — 📍 埔里鎮鐵山路310號</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#2D5244]">14:00–15:30</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">手作體驗：廣興紙寮</strong>
+                      <span class="tag-pill bg-[#EBF1ED] text-[#2D5244]">職人手作</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">導覽解說＋手作體驗，感受傳統造紙文化。</div>
+                    <div class="text-[11.5px] text-[#2D5244] mt-1 font-medium">
+                      📍 埔里鎮鐵山路310號
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%8A%95%E7%B8%A3%E5%9F%94%E9%87%8C%E9%8E%AE%E9%90%B5%E5%B1%B1%E8%B7%AF310%E8%99%9F+%E5%BB%A3%E8%88%88%E7%B4%99%E5%AF%AE" target="_blank" rel="noopener" class="no-export ml-1.5 underline">導航↗</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="is-transit">
+                  <td class="time-cell text-[#7C8B83] font-semibold">15:30–16:00</td>
+                  <td>
+                    <div class="text-xs text-[#52615A]">
+                      <strong class="text-[#3C4B44]">前往瑞居渡假飯店</strong> — 抵達魚池鄉，辦理入住
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E6%8A%95%E9%AD%9A%E6%B1%A0+%E7%91%9E%E5%B1%85%E6%B8%A1%E5%81%87%E9%A3%AF%E5%BA%97" target="_blank" rel="noopener" class="no-export ml-1 text-[#2D5244] underline">導航↗</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#2D5244]">16:00–17:50</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">澀水社區悠閒午後</strong>
+                      <span class="tag-pill bg-[#EBF1ED] text-[#2D5244]">山林慢遊</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">享受山林恬靜時光。</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#AE6B37]">18:00</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">晚餐：真滿意庄腳菜</strong>
+                      <span class="tag-pill bg-[#F6EEE3] text-[#9A5A28]">合菜晚餐</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">享用在地美味，大家一起開心用餐。</div>
+                  </td>
+                </tr>
+                <tr class="is-highlight">
+                  <td class="time-cell text-[#9A5A28]">20:00</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">歡唱 KTV 🎤</strong>
+                      <span class="tag-pill bg-[#AE6B37] text-[#FAF7F0]">歲末同歡</span>
+                    </div>
+                    <div class="text-xs text-[#594737] mt-0.5">唱出好心情，為年度相聚留下歡樂回憶！</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== RIGHT COLUMN: DAY 2 ==================== -->
+        <section id="col-day2" class="p-5 sm:p-7 flex flex-col">
+          <!-- Day 2 Header -->
+          <div class="flex items-center justify-between gap-2 pb-3.5 border-b-2 border-[#276A70]/25">
+            <div class="flex items-baseline gap-2.5 min-w-0">
+              <span class="font-editorial text-3xl sm:text-4xl font-bold text-[#276A70]/30 leading-none shrink-0">02</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold tracking-[0.16em] text-[#276A70] whitespace-nowrap">DAY 2 ｜ 12/31（四）</div>
+                <h2 class="font-editorial day-title font-bold text-[#1F2D27] tracking-[0.04em] mt-0.5">
+                  🌊 日月潭・湖光散策
+                </h2>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#E8F2F3] text-[#276A70] font-semibold whitespace-nowrap shrink-0">日月潭・魚池</span>
+          </div>
+
+          <!-- Day 2 Dual Watercolor Mini-Spread -->
+          <div class="grid grid-cols-2 gap-3 my-4">
+            <figure class="m-0">
+              <div class="wc-plate aspect-[16/10]">
+                <img src="images/day2_songbolun_trail.jpg" alt="日月潭松柏崙步道水彩" />
+              </div>
+              <figcaption class="text-[11px] text-[#6B7A72] mt-1.5 text-center">松柏崙森林步道・日月潭晨光</figcaption>
+            </figure>
+            <figure class="m-0">
+              <div class="wc-plate aspect-[16/10]">
+                <img src="images/day2_xiangshan_crescent.jpg" alt="向山遊客中心與月牙灣水彩" />
+              </div>
+              <figcaption class="text-[11px] text-[#6B7A72] mt-1.5 text-center">向山建築美學・月牙灣白碎石灘</figcaption>
+            </figure>
+          </div>
+
+          <!-- Day 2 Schedule Table -->
+          <div class="bg-white/55 rounded-xl border border-[#DCE7E6] overflow-hidden">
+            <table class="itin-table" aria-label="第二天 12/31 行程表">
+              <thead>
+                <tr>
+                  <th style="width: 102px;">時間</th>
+                  <th>行程項目・地點與亮點</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="time-cell text-[#276A70]">07:00–08:20</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">飯店早餐</strong>
+                      <span class="tag-pill bg-[#EFE9DB] text-[#5B6A62]">晨間時光</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">享用早餐、整理行李。</div>
+                  </td>
+                </tr>
+                <tr class="is-transit">
+                  <td class="time-cell text-[#276A70]">08:40</td>
+                  <td>
+                    <div class="text-xs text-[#3C4B44]"><strong>集合上車出發</strong> — 準時集合，前往日月潭</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#276A70]">09:00–10:00</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">第一站：松柏崙步道</strong>
+                      <span class="tag-pill bg-[#E8F2F3] text-[#276A70]">森林芬多精</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">漫步森林步道，享受山林芬多精與自然生態，感受日月潭山湖之美。</div>
+                    <div class="no-export text-[11.5px] text-[#276A70] mt-1 font-medium">
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%88%E6%BD%AD+%E6%9D%BE%E6%9F%8F%E5%B4%99%E6%AD%A5%E9%81%93" target="_blank" rel="noopener" class="underline">📍 查看松柏崙步道導航↗</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="is-transit">
+                  <td class="time-cell text-[#7C8B83] font-semibold">10:00–10:30</td>
+                  <td>
+                    <div class="text-xs text-[#52615A]"><strong class="text-[#3C4B44]">沿潭賞景</strong> — 沿日月潭湖畔前往向山方向，欣賞沿途湖光山色</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#276A70]">10:30–12:00</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">第二站：向山遊客中心 ➔ 月牙灣水岸</strong>
+                      <span class="tag-pill bg-[#E8F2F3] text-[#276A70]">📸 湖畔散策</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5 leading-relaxed">
+                      欣賞向山建築之美，漫步白色碎石灘，感受碧綠湖灣的悠閒風情。📸 湖畔散策、拍照留念。
+                    </div>
+                    <div class="no-export text-[11.5px] text-[#276A70] mt-1 font-medium flex flex-wrap gap-3">
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%88%E6%BD%AD+%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83" target="_blank" rel="noopener" class="underline">📍 向山遊客中心↗</a>
+                      <a href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%88%E6%BD%AD+%E6%9C%88%E7%89%99%E7%81%A3" target="_blank" rel="noopener" class="underline">📍 月牙灣水岸↗</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="time-cell text-[#AE6B37]">12:15</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">午餐時光：真滿意庄腳菜</strong>
+                      <span class="tag-pill bg-[#F6EEE3] text-[#9A5A28]">美好句點</span>
+                    </div>
+                    <div class="text-xs text-[#4C5C54] mt-0.5">享用美味午餐，為兩天旅程畫下美好句點。</div>
+                  </td>
+                </tr>
+                <tr class="is-farewell">
+                  <td class="time-cell text-[#A45953]">14:30 起</td>
+                  <td>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <strong class="text-[14px] text-[#1F2D27]">快樂賦歸 ❤️</strong>
+                      <span class="tag-pill bg-[#A45953] text-[#FAF7F0]">滿載回憶</span>
+                    </div>
+                    <div class="text-xs text-[#5E4644] mt-0.5">帶著滿滿回憶，期待下一次再相聚！</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Editorial Travel Tips & Addresses Box (balances right column neatly with Day 1) -->
+          <div id="notes-in-day2" class="mt-4 flex-1 rounded-xl bg-[#F3EDE0]/85 border border-[#E4DCCB] p-4 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-editorial text-[14px] font-bold text-[#223029] tracking-[0.08em] mb-2 flex items-center gap-2">
+                <span class="w-1.5 h-3.5 rounded-full bg-[#276A70] inline-block"></span>
+                歲末山湖行前小叮嚀
+              </h3>
+              <ul class="space-y-1.5 text-xs text-[#4B5A53] leading-relaxed m-0 pl-0 list-none">
+                <li><strong>· 保暖穿搭：</strong>12 月底山區與湖畔早晚溫差大，建議洋蔥式穿搭並備妥防風外套。</li>
+                <li><strong>· 舒適鞋款：</strong>Day 1 鳥嘴潭與 Day 2 松柏崙步道、月牙灣散策，建議穿好走防滑鞋。</li>
+                <li><strong>· 旅途小物：</strong>相機／行動電源充飽電、備妥個人保暖飲品，晚上 KTV 歌單先準備！</li>
+              </ul>
+            </div>
+
+            <div class="pt-2.5 border-t border-[#DFD6C3] text-[11.5px] text-[#5B6A62] flex flex-wrap gap-x-4 gap-y-1">
+              <span><strong class="text-[#223029]">鳥嘴潭</strong> 草屯鎮玉屏巷1之6號</span>
+              <span><strong class="text-[#223029]">古早麵</strong> 埔里鎮仁愛路319號</span>
+              <span><strong class="text-[#223029]">廣興紙寮</strong> 埔里鎮鐵山路310號</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== POETIC CLOSING FOOTER ==================== -->
+      <footer class="px-5 sm:px-8 py-5 bg-[#F4EFE3]/90 border-t border-[#E4DCCB] flex flex-col lg:flex-row items-center justify-between gap-2 text-center lg:text-left">
+        <div class="font-editorial footer-motto font-bold text-[#223029] tracking-[0.12em]">
+          🌿 走進山林，收藏湖光 ・ 歲末相聚，明年再見！
+        </div>
+        <div class="text-xs text-[#54635B]">
+          期待大家一起享受這趟充滿歡笑、美食與美景的年度之旅！
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const urlMode = params.get('mode');
+      const btns = document.querySelectorAll('.view-btn');
+
+      function applyMode(mode, isExport) {
+        document.body.classList.remove('mode-day1', 'mode-day2', 'export-mode');
+        if (isExport) document.body.classList.add('export-mode');
+        if (mode === 'day1') document.body.classList.add('mode-day1');
+        if (mode === 'day2') document.body.classList.add('mode-day2');
+        btns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      }
+
+      if (urlMode) {
+        applyMode(urlMode, true);
+      }
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyMode(btn.dataset.mode, false);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
